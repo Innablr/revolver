@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { Organizations, paginateListAccounts } from '@aws-sdk/client-organizations';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import yaml from 'js-yaml';
+import { loadAll } from 'js-yaml';
 import { merge } from 'ts-deepmerge';
 import { z } from 'zod/v4';
 import { getAwsConfig } from './awsConfig.js';
@@ -65,7 +65,7 @@ export class RevolverConfig {
    */
   static validateYamlConfig(...data: string[]) {
     const merged = data.reduce((da: any, d) => {
-      const docs: any[] = yaml.loadAll(d);
+      const docs: any[] = loadAll(d);
       const docMerged = docs.reduce((a, doc) => merge.withOptions({ mergeArrays: true }, a, doc));
       return merge.withOptions({ mergeArrays: true }, da, docMerged);
     }, {});

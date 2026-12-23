@@ -97,7 +97,9 @@ describe('Validate test config', () => {
     expect(config.defaults.plugins.powercycleCentral?.configs.length).to.equal(1);
     expect(config.defaults.plugins.powercycleCentral?.configs[0].matchers.length).to.equal(6);
     expect(config.defaults.plugins.powercycleCentral?.configs[0].availabilityTagPriority).to.equal(5);
-    expect((config.defaults.plugins.powercycleCentral?.configs[0].matchers[0].filter as any[]).length).to.equal(3);
+    expect(
+      (config.defaults.plugins.powercycleCentral?.configs[0].matchers[0].filter as any[] | undefined)?.length,
+    ).to.equal(3);
     expect(Object.keys(config.defaults.plugins.powercycleCentral?.configs[0].matchers[2].filter as object)[0]).to.equal(
       'resource',
     );

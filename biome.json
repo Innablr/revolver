@@ -1,9 +1,9 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.2/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": {
         "noForEach": "off",
         "noUselessStringConcat": "error",
@@ -63,7 +63,7 @@
   "formatter": {
     "enabled": true,
     "formatWithErrors": false,
-    "includes": ["**"],
+    "includes": ["**", "!**/*.yaml", "!**/*.yml", "!**/*.md"],
     "attributePosition": "auto",
     "indentStyle": "space",
     "indentWidth": 2,
